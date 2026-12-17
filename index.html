@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Pixel Legends | Game Page</title>
+<style>
+:root {
+  --blue: #335fff;
+  --ink: #202124;
+  --muted: #60646c;
+  --line: #e7e7e7;
+  --soft: #f5f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+button, input { font: inherit; }
+.topbar {
+  height: 42px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  background: #f7f7f8;
+  border-bottom: 1px solid #ededed;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.brand {
+  color: #303238;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 950;
+  letter-spacing: -2px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.navlinks { display: flex; align-items: center; gap: clamp(22px, 4.5vw, 82px); margin-left: 40px; }
+.navlinks a { color: #17191d; text-decoration: none; font-size: 18px; white-space: nowrap; }
+.search {
+  height: 34px;
+  flex: 1;
+  max-width: 455px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid #d4d6da;
+  border-radius: 10px;
+  background: #f0f1f3;
+  color: #777;
+}
+.search input { width: 100%; border: 0; outline: 0; background: transparent; font-size: 17px; }
+.account { display: flex; gap: 6px; margin-left: auto; }
+.account button, .account a { padding: 7px 13px; border-radius: 10px; border: 1px solid #7b7d82; background: transparent; color: #555; cursor: pointer; text-decoration: none; }
+.account .signup { color: white; background: var(--blue); border-color: var(--blue); font-weight: 700; }
+main { max-width: 1240px; margin: 28px auto 60px; padding: 0 18px; }
+.hero { display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(270px, 1fr); gap: 22px; align-items: stretch; }
+.preview {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #21131c;
+}
+.preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.preview:after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.22)); pointer-events: none; }
+.preview-label {
+  position: absolute; z-index: 1; bottom: 17%; left: 0; width: 100%;
+  color: white; text-align: center; font-size: clamp(18px, 2vw, 30px);
+  font-weight: 900; letter-spacing: 1px; text-shadow: 0 2px 5px #000;
+}
+.preview-controls { position: absolute; z-index: 2; left: 24px; bottom: 15px; color: white; font-size: 20px; text-shadow: 0 1px 4px #000; }
+.details { display: flex; flex-direction: column; min-height: 100%; }
+h1 { font-size: clamp(26px, 2.4vw, 38px); line-height: 1.35; margin: 8px 0 10px; font-weight: 750; }
+.byline { font-size: 17px; margin-bottom: 8px; }
+.byline strong { font-weight: 700; }
+.maturity { color: #45484d; font-size: 17px; }
+.play {
+  width: 100%; height: 71px; margin-top: auto; margin-bottom: 14px;
+  border: 0; border-radius: 9px; background: var(--blue); color: white;
+  font-size: 0; cursor: pointer; transition: filter .15s, transform .15s;
+}
+.play:hover { filter: brightness(.94); transform: translateY(-1px); }
+.play span { display: inline-block; width: 0; height: 0; border-top: 19px solid transparent; border-bottom: 19px solid transparent; border-left: 29px solid white; margin-left: 6px; }
+.engagement { display: flex; align-items: flex-start; justify-content: space-between; }
+.engage-item { min-width: 70px; text-align: center; color: #111; font-size: 14px; }
+.engage-item button { display: block; margin: 0 auto 4px; border: 0; background: transparent; color: #777; font-size: 30px; cursor: pointer; padding: 0 8px; }
+.engage-item button.active { color: var(--blue); }
+.engage-item small { display: block; font-size: 14px; }
+.rating-pair { display: flex; gap: 28px; }
+.tabs { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); height: 49px; background: #f6f6f7; }
+.tab { border: 0; background: transparent; font-size: 18px; cursor: pointer; color: #17191d; border-bottom: 4px solid transparent; }
+.tab.active { border-bottom-color: #242424; font-weight: 600; }
+.panel { padding-top: 9px; }
+.panel h2 { margin: 0 0 16px; font-size: 23px; }
+.game-description {
+  max-width: 760px;
+  margin-bottom: 28px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.game-description p { margin: 0 0 14px; }
+.game-description ul { margin: 0 0 14px; padding-left: 22px; }
+.game-description li { margin: 4px 0; }
+.event-card { width: min(372px, 100%); border-radius: 11px; overflow: hidden; position: relative; background: #24123d; }
+.event-card img { display: block; width: 100%; aspect-ratio: 1.5 / 1; object-fit: cover; }
+.event-date { position: absolute; left: 14px; top: 14px; background: white; border-radius: 18px; padding: 5px 10px; font-size: 14px; font-weight: 600; }
+.event-title { padding: 12px 14px 15px; color: white; font-weight: 700; }
+.store-grid, .server-list { display: grid; gap: 12px; max-width: 650px; }
+.store-item, .server-item { padding: 16px; border: 1px solid var(--line); border-radius: 9px; display: flex; justify-content: space-between; align-items: center; }
+.store-item button, .server-item button { border: 0; border-radius: 7px; padding: 9px 14px; background: var(--blue); color: white; cursor: pointer; }
+.empty-note { color: var(--muted); padding: 18px 0; }
+footer { color: #777; font-size: 13px; text-align: center; padding: 30px 12px; }
+@media (max-width: 850px) {
+  .topbar { gap: 15px; padding: 0 12px; }
+  .navlinks { margin-left: 4px; gap: 16px; }
+  .navlinks a { font-size: 14px; }
+  .search { max-width: 230px; }
+  .account button { padding: 6px 8px; font-size: 13px; }
+  .hero { grid-template-columns: 1fr; }
+  .details { min-height: 260px; }
+  .play { margin-top: 28px; }
+}
+@media (max-width: 560px) {
+  .topbar { height: auto; min-height: 54px; flex-wrap: wrap; padding: 9px 12px; gap: 10px; }
+  .brand { font-size: 24px; }
+  .navlinks { order: 3; width: 100%; justify-content: space-between; margin: 0; }
+  .search { order: 2; flex-basis: 100%; max-width: none; }
+  .account { margin-left: auto; }
+  main { margin-top: 16px; padding: 0 12px; }
+  .details { min-height: 290px; }
+  .tabs { margin-top: 20px; }
+  .tab { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Home">ROBLOX</a>
+  <nav class="navlinks">
+    <a href="#charts">Charts</a><a href="#marketplace">Marketplace</a><a href="#create">Create</a><a href="#robux">Robux</a>
+  </nav>
+  <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search"></label>
+  <div class="account"><button class="signup" onclick="demoMessage('Sign up')">Sign Up</button><a href="https://roblox-rho-virid.vercel.app/">Log In</a></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="preview">
+      <img src="assets/pic1.webp" alt="Anime Pixel Legends awaken your power artwork">
+      <div class="preview-label">BUILD YOUR TEAM</div>
+      <div class="preview-controls">Ⅱ</div>
+    </div>
+    <div class="details">
+      <h1>Anime Pixel<br>Legends</h1>
+      <div class="byline">By <strong>FairsGames</strong></div>
+      <div class="maturity">Maturity: Minimal</div>
+      <button class="play" onclick="demoMessage('Play Anime Pixel Legends')"><span></span></button>
+      <div class="engagement">
+        <div class="engage-item"><button id="favoriteBtn" aria-label="Favorite" onclick="toggleFavorite()">☆</button><small>Favorite</small></div>
+        <div class="rating-pair">
+          <div class="engage-item"><button id="likeBtn" aria-label="Like" onclick="vote('like')">♧</button><small>162K+</small></div>
+          <div class="engage-item"><button id="dislikeBtn" aria-label="Dislike" onclick="vote('dislike')">♧</button><small>11K+</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="Game information tabs">
+    <button class="tab active" data-tab="about">About</button>
+    <button class="tab" data-tab="store">Store</button>
+    <button class="tab" data-tab="servers">Servers</button>
+  </nav>
+
+  <section class="panel" id="panel">
+    <h2>Description</h2>
+    <div class="game-description">
+      <p><strong>⚔️ ANIME PIXEL LEGENDS ⚔️</strong><br>
+      Summon anime-inspired pixel heroes, build your dream team and fight through the story, raids and endless waves!</p>
+      <ul>
+        <li>⭐ 90+ heroes, from Rare all the way up to Secret and Divine</li>
+        <li>🔥 Awaken them, gear them up and roll crests</li>
+        <li>🐉 Team up for raid bosses, up to ABYSS difficulty</li>
+        <li>🌍 A global World Boss that every server fights together</li>
+        <li>💀 Boss Rush, Elemental Rush, a secret boss and Infinite Mode</li>
+        <li>🛡️ Guilds with a guild boss, weekly quests and a guild shop</li>
+        <li>🐾 Hatch pets and Beast Eggs, and hunt for shinies</li>
+        <li>💰 Trade with friends or sell in the Auction House</li>
+        <li>🥊 Challenge other players to live duels</li>
+        <li>🎮 Auto or manual battles: fire your ultimates yourself</li>
+        <li>💤 Earn rewards even while you're offline</li>
+      </ul>
+      <p><strong>🆕 UPDATE 3 IS LIVE! Full update log below</strong></p>
+      <p>💬 Codes, updates and bug reports: link in the Social Links below<br>
+      👍 Like and ⭐ favorite to support the game. More heroes and updates are on the way!</p>
+    </div>
+    <h2>Events</h2>
+    <article class="event-card">
+      <img src="assets/pic2.webp" alt="Anime Pixel Legends unlock secrets event artwork">
+      <span class="event-date">Sun, Dec 20, 12:00 AM</span>
+      <div class="event-title">??? Event</div>
+    </article>
+  </section>
+</main>
+<footer>Fan-made demo layout · Not affiliated with Roblox Corporation.</footer>
+
+<script>
+const panel = document.getElementById('panel');
+const tabButtons = document.querySelectorAll('.tab');
+const tabContent = {
+  about: `<h2>Description</h2><div class="game-description"><p><strong>⚔️ ANIME PIXEL LEGENDS ⚔️</strong><br>Summon anime-inspired pixel heroes, build your dream team and fight through the story, raids and endless waves!</p><ul><li>⭐ 90+ heroes, from Rare all the way up to Secret and Divine</li><li>🔥 Awaken them, gear them up and roll crests</li><li>🐉 Team up for raid bosses, up to ABYSS difficulty</li><li>🌍 A global World Boss that every server fights together</li><li>💀 Boss Rush, Elemental Rush, a secret boss and Infinite Mode</li><li>🛡️ Guilds with a guild boss, weekly quests and a guild shop</li><li>🐾 Hatch pets and Beast Eggs, and hunt for shinies</li><li>💰 Trade with friends or sell in the Auction House</li><li>🥊 Challenge other players to live duels</li><li>🎮 Auto or manual battles: fire your ultimates yourself</li><li>💤 Earn rewards even while you're offline</li></ul><p><strong>🆕 UPDATE 3 IS LIVE! Full update log below</strong></p><p>💬 Codes, updates and bug reports: link in the Social Links below<br>👍 Like and ⭐ favorite to support the game. More heroes and updates are on the way!</p></div><h2>Events</h2><article class="event-card"><img src="assets/pic2.webp" alt="Anime Pixel Legends unlock secrets event artwork"><span class="event-date">Sun, Dec 20, 12:00 AM</span><div class="event-title">??? Event</div></article>`,
+  store: `<h2>Store</h2><div class="store-grid"><div class="store-item"><span>Starter Pack</span><button onclick="demoMessage('Starter Pack')">View</button></div><div class="store-item"><span>Extra Inventory</span><button onclick="demoMessage('Extra Inventory')">View</button></div><div class="store-item"><span>Double Coins</span><button onclick="demoMessage('Double Coins')">View</button></div></div>`,
+  servers: `<h2>Servers</h2><div class="server-list"><div class="server-item"><span>Public server · Available</span><button onclick="demoMessage('Join server')">Join</button></div><div class="server-item"><span>Private server</span><button onclick="demoMessage('Private server')">Create</button></div></div>`
+};
+tabButtons.forEach(button => button.addEventListener('click', () => {
+  tabButtons.forEach(item => item.classList.toggle('active', item === button));
+  panel.innerHTML = tabContent[button.dataset.tab];
+}));
+function demoMessage(action) { alert(action + ' is a demo interaction. Connect your own destination or backend to enable it.'); }
+function toggleFavorite() {
+  const btn = document.getElementById('favoriteBtn');
+  const active = btn.classList.toggle('active');
+  btn.textContent = active ? '★' : '☆';
+}
+function vote(type) {
+  document.getElementById('likeBtn').classList.toggle('active', type === 'like');
+  document.getElementById('dislikeBtn').classList.toggle('active', type === 'dislike');
+}
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.value.trim()) alert('Demo search: ' + e.target.value.trim());
+});
+</script>
+</body>
+</html>
