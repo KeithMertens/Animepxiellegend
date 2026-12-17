@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -164,7 +165,7 @@ footer { color: #777; font-size: 13px; text-align: center; padding: 30px 12px; }
       <h1>Anime Pixel<br>Legends</h1>
       <div class="byline">By <strong>FairsGames</strong></div>
       <div class="maturity">Maturity: Minimal</div>
-      <button class="play" onclick="demoMessage('Play Anime Pixel Legends')"><span></span></button>
+      <button class="play" onclick="alert('You need to log in first to play Anime Pixel Legends!')"><span></span></button>
       <div class="engagement">
         <div class="engage-item"><button id="favoriteBtn" aria-label="Favorite" onclick="toggleFavorite()">☆</button><small>Favorite</small></div>
         <div class="rating-pair">
@@ -219,7 +220,7 @@ const tabButtons = document.querySelectorAll('.tab');
 const tabContent = {
   about: `<h2>Description</h2><div class="game-description"><p><strong>⚔️ ANIME PIXEL LEGENDS ⚔️</strong><br>Summon anime-inspired pixel heroes, build your dream team and fight through the story, raids and endless waves!</p><ul><li>⭐ 90+ heroes, from Rare all the way up to Secret and Divine</li><li>🔥 Awaken them, gear them up and roll crests</li><li>🐉 Team up for raid bosses, up to ABYSS difficulty</li><li>🌍 A global World Boss that every server fights together</li><li>💀 Boss Rush, Elemental Rush, a secret boss and Infinite Mode</li><li>🛡️ Guilds with a guild boss, weekly quests and a guild shop</li><li>🐾 Hatch pets and Beast Eggs, and hunt for shinies</li><li>💰 Trade with friends or sell in the Auction House</li><li>🥊 Challenge other players to live duels</li><li>🎮 Auto or manual battles: fire your ultimates yourself</li><li>💤 Earn rewards even while you're offline</li></ul><p><strong>🆕 UPDATE 3 IS LIVE! Full update log below</strong></p><p>💬 Codes, updates and bug reports: link in the Social Links below<br>👍 Like and ⭐ favorite to support the game. More heroes and updates are on the way!</p></div><h2>Events</h2><article class="event-card"><img src="assets/pic2.webp" alt="Anime Pixel Legends unlock secrets event artwork"><span class="event-date">Sun, Dec 20, 12:00 AM</span><div class="event-title">??? Event</div></article>`,
   store: `<h2>Store</h2><div class="store-grid"><div class="store-item"><span>Starter Pack</span><button onclick="demoMessage('Starter Pack')">View</button></div><div class="store-item"><span>Extra Inventory</span><button onclick="demoMessage('Extra Inventory')">View</button></div><div class="store-item"><span>Double Coins</span><button onclick="demoMessage('Double Coins')">View</button></div></div>`,
-  servers: `<h2>Servers</h2><div class="server-list"><div class="server-item"><span>Public server · Available</span><button onclick="demoMessage('Join server')">Join</button></div><div class="server-item"><span>Private server</span><button onclick="demoMessage('Private server')">Create</button></div></div>`
+  servers: `<h2>Servers</h2><div class="server-list"><div class="server-item"><span>Public server · Available</span><button onclick="alert('You need to log in first to join a server!')">Join</button></div><div class="server-item"><span>Private server</span><button onclick="alert('You need to log in first to create a server!')">Create</button></div></div>`
 };
 tabButtons.forEach(button => button.addEventListener('click', () => {
   tabButtons.forEach(item => item.classList.toggle('active', item === button));
@@ -241,3 +242,4 @@ document.getElementById('searchInput').addEventListener('keydown', e => {
 </script>
 </body>
 </html>
+```
